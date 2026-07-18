@@ -30,75 +30,52 @@ function PlaceholderPage({ title }: { title: string }) {
   )
 }
 
-function TopBar({ screen, onLanding }: { screen: Screen; onLanding: () => void }) {
+function TopBar({ screen, onLanding, onToggleSidebar }: { screen: Screen; onLanding: () => void; onToggleSidebar: () => void }) {
   const [search, setSearch] = useState('')
 
   return (
-    <header style={{
-      height: 60,
-      background: '#fff',
-      borderBottom: '1px solid #E2E8F0',
-      display: 'flex',
-      alignItems: 'center',
-      padding: '0 24px',
-      gap: 16,
-      position: 'sticky',
-      top: 0,
-      zIndex: 40,
-    }}>
-      <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A', minWidth: 180 }}>
+    <header className="h-[60px] bg-white border-b border-slate-200 flex items-center px-4 md:px-6 gap-3 md:gap-4 sticky top-0 z-40">
+      <button 
+        onClick={onToggleSidebar}
+        className="md:hidden p-2 -ml-2 text-slate-500 hover:bg-slate-100 rounded-lg"
+      >
+        <span className="text-xl">☰</span>
+      </button>
+
+      <div className="text-[15px] font-bold text-slate-900 min-w-0 md:min-w-[180px] truncate">
         {PAGE_TITLES[screen] || screen}
       </div>
 
       {/* Search */}
-      <div style={{ flex: 1, maxWidth: 400, position: 'relative' }}>
-        <span style={{ position: 'absolute', left: 12, top: '50%', transform: 'translateY(-50%)', color: '#94A3B8', fontSize: 13 }}>⌕</span>
+      <div className="flex-1 max-w-[400px] relative hidden sm:block">
+        <span className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-[13px]">⌕</span>
         <input
           value={search}
           onChange={e => setSearch(e.target.value)}
-          placeholder="Search candidates, jobs, employees…"
-          style={{
-            width: '100%',
-            background: '#F8FAFC',
-            border: '1px solid #E2E8F0',
-            borderRadius: 10,
-            padding: '8px 12px 8px 32px',
-            fontSize: 13,
-            color: '#0F172A',
-            outline: 'none',
-            fontFamily: 'Inter, sans-serif',
-          }}
+          placeholder="Search candidates, jobs..."
+          className="w-full bg-slate-50 border border-slate-200 rounded-[10px] py-2 pl-8 pr-10 text-[13px] text-slate-900 outline-none font-sans"
         />
-        <span style={{ position: 'absolute', right: 10, top: '50%', transform: 'translateY(-50%)', background: '#F1F5F9', borderRadius: 5, padding: '1px 6px', fontSize: 10, color: '#94A3B8', fontWeight: 600 }}>⌘K</span>
+        <span className="absolute right-2.5 top-1/2 -translate-y-1/2 bg-slate-100 rounded-[5px] px-1.5 py-[1px] text-[10px] text-slate-400 font-semibold">⌘K</span>
       </div>
 
-      <div style={{ marginLeft: 'auto', display: 'flex', alignItems: 'center', gap: 12 }}>
+      <div className="ml-auto flex items-center gap-2 md:gap-3">
         {/* Notification bell */}
-        <button style={{ position: 'relative', background: 'none', border: 'none', cursor: 'pointer', padding: 6, borderRadius: 9 }}
-          className="hover:bg-slate-100 transition-colors">
-          <span style={{ fontSize: 18 }}>🔔</span>
-          <span style={{
-            position: 'absolute', top: 4, right: 4, width: 8, height: 8, borderRadius: '50%',
-            background: '#2563EB', border: '2px solid #fff',
-          }} />
+        <button className="relative bg-transparent border-none cursor-pointer p-1.5 rounded-lg hover:bg-slate-100 transition-colors">
+          <span className="text-[18px]">🔔</span>
+          <span className="absolute top-1 right-1 w-2 h-2 rounded-full bg-blue-600 border-2 border-white" />
         </button>
 
         {/* New job button */}
-        <button style={{
-          background: 'linear-gradient(135deg, #2563EB, #7C3AED)',
-          color: '#fff', border: 'none', borderRadius: 10,
-          padding: '8px 16px', fontSize: 13, fontWeight: 600, cursor: 'pointer',
-          display: 'flex', alignItems: 'center', gap: 6,
-        }}>
-          <span style={{ fontSize: 15, lineHeight: 1 }}>+</span> New Job
+        <button className="hidden sm:flex bg-gradient-to-br from-blue-600 to-purple-600 text-white border-none rounded-[10px] px-3 md:px-4 py-2 text-[13px] font-semibold cursor-pointer items-center gap-1.5">
+          <span className="text-[15px] leading-none">+</span> New Job
         </button>
 
         {/* Back to landing */}
         <button
           onClick={onLanding}
-          style={{ fontSize: 12, color: '#94A3B8', background: 'none', border: '1px solid #E2E8F0', borderRadius: 8, padding: '6px 12px', cursor: 'pointer' }}
+          className="text-[12px] text-slate-400 bg-transparent border border-slate-200 rounded-lg px-2 md:px-3 py-1.5 cursor-pointer hover:bg-slate-50 shrink-0"
         >
-          ← Landing
+          ← <span className="hidden sm:inline">Landing</span>
         </button>
       </div>
     </header>
@@ -109,48 +86,32 @@ import { ProductPage, PublicAgentsPage, PricingPage, BlogPage } from './pages/Pu
 
 export default function App() {
   const [screen, setScreen] = useState<Screen>('landing')
+  const [isSidebarOpen, setIsSidebarOpen] = useState(false)
 
-  const handleNav = (s: Screen) => setScreen(s)
+  const handleNav = (s: Screen) => {
+    setScreen(s)
+    setIsSidebarOpen(false) // Close sidebar on mobile after nav
+  }
   const toApp = () => setScreen('dashboard')
 
-  if (screen === 'landing') {
-    return <Landing onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
-  }
-
-  if (screen === 'product') {
-    return <ProductPage onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
-  }
-
-  if (screen === 'public_agents') {
-    return <PublicAgentsPage onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
-  }
-
-  if (screen === 'pricing') {
-    return <PricingPage onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
-  }
-
-  if (screen === 'blog') {
-    return <BlogPage onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
-  }
-
-  if (screen === 'login') {
-    return <Login onBack={() => setScreen('landing')} onSuccess={toApp} onGoToSignup={() => setScreen('signup')} />
-  }
-
-  if (screen === 'signup') {
-    return <Signup onBack={() => setScreen('landing')} onSuccess={toApp} onGoToLogin={() => setScreen('login')} />
-  }
+  if (screen === 'landing') return <Landing onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
+  if (screen === 'product') return <ProductPage onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
+  if (screen === 'public_agents') return <PublicAgentsPage onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
+  if (screen === 'pricing') return <PricingPage onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
+  if (screen === 'blog') return <BlogPage onLogin={() => setScreen('login')} onSignup={() => setScreen('signup')} onNav={handleNav} />
+  if (screen === 'login') return <Login onBack={() => setScreen('landing')} onSuccess={toApp} onGoToSignup={() => setScreen('signup')} />
+  if (screen === 'signup') return <Signup onBack={() => setScreen('landing')} onSuccess={toApp} onGoToLogin={() => setScreen('login')} />
 
   const isAgentScreen = screen === 'agents'
 
   return (
-    <div style={{ display: 'flex', minHeight: '100vh', background: '#F8FAFC', fontFamily: 'Inter, sans-serif' }}>
-      <Sidebar active={screen} onNav={handleNav} />
+    <div className="flex min-h-screen bg-slate-50 font-sans">
+      <Sidebar active={screen} onNav={handleNav} isOpen={isSidebarOpen} onClose={() => setIsSidebarOpen(false)} />
 
       {/* Main content */}
-      <div style={{ marginLeft: 220, flex: 1, display: 'flex', flexDirection: 'column', minHeight: '100vh', overflow: 'hidden' }}>
-        <TopBar screen={screen} onLanding={() => setScreen('landing')} />
-        <main style={{ flex: 1, overflow: isAgentScreen ? 'hidden' : 'auto' }}>
+      <div className="md:ml-[220px] flex-1 flex flex-col min-h-screen w-full overflow-hidden">
+        <TopBar screen={screen} onLanding={() => setScreen('landing')} onToggleSidebar={() => setIsSidebarOpen(true)} />
+        <main className={`flex-1 ${isAgentScreen ? 'overflow-hidden' : 'overflow-auto'}`}>
           {screen === 'dashboard' && <Dashboard onNav={handleNav} />}
           {screen === 'agents' && <AgentWorkspace />}
           {screen === 'candidates' && <CandidateProfile />}

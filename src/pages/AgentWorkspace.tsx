@@ -48,6 +48,8 @@ export function AgentWorkspace() {
   // Use a stable session ID per component mount
   const sessionIdRef = useRef(`session-${Date.now()}`)
 
+  const [isPanelOpen, setIsPanelOpen] = useState(false)
+
   useEffect(() => {
     bottomRef.current?.scrollIntoView({ behavior: 'smooth' })
   }, [messages, isThinking, activities])
@@ -77,6 +79,7 @@ export function AgentWorkspace() {
     setIsThinking(true)
     setCurrentTaskTitle('Agent processing…')
     setActivities([])
+    if (window.innerWidth < 1024) setIsPanelOpen(true) // Auto-open panel on mobile when processing
 
     // Establish WebSocket connection if not open
     if (!wsRef.current || wsRef.current.readyState !== WebSocket.OPEN) {
@@ -168,63 +171,61 @@ export function AgentWorkspace() {
   }
 
   return (
-    <div style={{ display: 'flex', height: '100vh', overflow: 'hidden', background: '#F8FAFC' }}>
+    <div className="flex h-screen overflow-hidden bg-slate-50 relative">
       {/* Chat panel */}
-      <div style={{ flex: 1, display: 'flex', flexDirection: 'column', borderRight: '1px solid #E2E8F0', background: '#fff' }}>
+      <div className="flex-1 flex flex-col border-r border-slate-200 bg-white min-w-0">
         {/* Chat header */}
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0', display: 'flex', alignItems: 'center', gap: 12 }}>
-          <div style={{
-            width: 36, height: 36, borderRadius: 10,
-            background: 'linear-gradient(135deg, #2563EB, #7C3AED)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: '#fff', fontSize: 16,
-          }}>✦</div>
-          <div>
-            <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A' }}>TalentPilot Agent</div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 6 }}>
-              <div style={{ width: 6, height: 6, borderRadius: '50%', background: '#10B981' }} />
-              <span style={{ fontSize: 12, color: '#10B981', fontWeight: 500 }}>Active · Groq powered</span>
+        <div className="px-4 py-4 md:px-6 md:py-5 border-b border-slate-200 flex items-center gap-3 shrink-0">
+          <div className="w-9 h-9 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-base shrink-0">
+            ✦
+          </div>
+          <div className="min-w-0 flex-1">
+            <div className="text-[15px] font-bold text-slate-900 truncate">TalentPilot Agent</div>
+            <div className="flex items-center gap-1.5">
+              <div className="w-1.5 h-1.5 rounded-full bg-emerald-500 shrink-0" />
+              <span className="text-xs text-emerald-500 font-medium truncate">Active · Groq powered</span>
             </div>
           </div>
-          <div style={{ marginLeft: 'auto', display: 'flex', gap: 8 }}>
+          <div className="ml-auto flex gap-2">
             <button 
               onClick={() => {
                 setMessages(INITIAL_MESSAGES)
                 setActivities([])
                 sessionIdRef.current = `session-${Date.now()}` // Reset session
               }}
-              style={{ fontSize: 12, fontWeight: 500, color: '#64748B', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 8, padding: '6px 12px', cursor: 'pointer' }}
+              className="text-xs font-medium text-slate-500 bg-slate-50 border border-slate-200 rounded-lg px-2 py-1.5 md:px-3 md:py-1.5 hover:bg-slate-100 transition-colors hidden sm:block"
             >
               New session
             </button>
-            <button style={{ fontSize: 12, fontWeight: 500, color: '#64748B', background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: 8, padding: '6px 12px', cursor: 'pointer' }}>
-              History
+            <button 
+              onClick={() => setIsPanelOpen(!isPanelOpen)}
+              className="lg:hidden w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600 border border-slate-200"
+            >
+              📋
             </button>
           </div>
         </div>
 
         {/* Messages */}
-        <div style={{ flex: 1, overflow: 'auto', padding: '20px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
+        <div className="flex-1 overflow-auto px-4 py-5 md:px-6 md:py-5 flex flex-col gap-4">
           {messages.map((msg, i) => (
-            <div key={i} style={{ display: 'flex', gap: 10, flexDirection: msg.role === 'user' ? 'row-reverse' : 'row', alignItems: 'flex-start' }}>
+            <div key={i} className={`flex gap-2.5 items-start ${msg.role === 'user' ? 'flex-row-reverse' : 'flex-row'}`}>
               {msg.role === 'ai' ? (
-                <div style={{ width: 30, height: 30, borderRadius: 8, background: 'linear-gradient(135deg, #2563EB, #7C3AED)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12, flexShrink: 0 }}>✦</div>
+                <div className="w-7 h-7 md:w-[30px] md:h-[30px] rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-xs shrink-0">✦</div>
               ) : (
-                <div style={{ width: 30, height: 30, borderRadius: '50%', background: 'linear-gradient(135deg, #2563EB, #7C3AED)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 11, fontWeight: 600, flexShrink: 0 }}>SR</div>
+                <div className="w-7 h-7 md:w-[30px] md:h-[30px] rounded-full bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-[10px] md:text-[11px] font-semibold shrink-0">SR</div>
               )}
-              <div style={{ maxWidth: '70%' }}>
-                <div style={{
-                  background: msg.role === 'user' ? 'linear-gradient(135deg, #2563EB, #7C3AED)' : '#F8FAFC',
-                  color: msg.role === 'user' ? '#fff' : '#0F172A',
-                  border: msg.role === 'user' ? 'none' : '1px solid #E2E8F0',
-                  borderRadius: msg.role === 'user' ? '14px 14px 4px 14px' : '14px 14px 14px 4px',
-                  padding: '12px 16px',
-                  fontSize: 13.5,
-                  lineHeight: 1.6,
-                }}>
+              <div className="max-w-[85%] md:max-w-[70%]">
+                <div className={`
+                  px-3 py-2.5 md:px-4 md:py-3 text-[13px] md:text-[13.5px] leading-[1.6]
+                  ${msg.role === 'user' 
+                    ? 'bg-gradient-to-br from-blue-600 to-purple-600 text-white rounded-[14px_14px_4px_14px]' 
+                    : 'bg-slate-50 text-slate-900 border border-slate-200 rounded-[14px_14px_14px_4px]'
+                  }
+                `}>
                   {formatText(msg.text)}
                 </div>
-                <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 4, textAlign: msg.role === 'user' ? 'right' : 'left' }}>
+                <div className={`text-[10px] md:text-[11px] text-slate-400 mt-1 ${msg.role === 'user' ? 'text-right' : 'text-left'}`}>
                   {msg.timestamp}
                 </div>
               </div>
@@ -232,14 +233,11 @@ export function AgentWorkspace() {
           ))}
 
           {isThinking && (
-            <div style={{ display: 'flex', gap: 10, alignItems: 'flex-start' }}>
-              <div style={{ width: 30, height: 30, borderRadius: 8, background: 'linear-gradient(135deg, #2563EB, #7C3AED)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 12, flexShrink: 0 }}>✦</div>
-              <div style={{ background: '#F8FAFC', border: '1px solid #E2E8F0', borderRadius: '14px 14px 14px 4px', padding: '12px 16px', display: 'flex', gap: 5, alignItems: 'center' }}>
+            <div className="flex gap-2.5 items-start">
+              <div className="w-7 h-7 md:w-[30px] md:h-[30px] rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-xs shrink-0">✦</div>
+              <div className="bg-slate-50 border border-slate-200 rounded-[14px_14px_14px_4px] px-4 py-3 flex gap-1.5 items-center h-[46px]">
                 {[0, 1, 2].map(d => (
-                  <div key={d} style={{
-                    width: 6, height: 6, borderRadius: '50%', background: '#2563EB',
-                    animation: `pulse 1.2s ease-in-out ${d * 0.2}s infinite`,
-                  }} />
+                  <div key={d} className="w-1.5 h-1.5 rounded-full bg-blue-600 animate-bounce" style={{ animationDelay: `${d * 0.15}s` }} />
                 ))}
               </div>
             </div>
@@ -248,25 +246,12 @@ export function AgentWorkspace() {
         </div>
 
         {/* Quick prompts */}
-        <div style={{ padding: '0 24px 12px', display: 'flex', gap: 8, overflowX: 'auto', scrollbarWidth: 'none' }}>
+        <div className="px-4 pb-3 md:px-6 flex gap-2 overflow-x-auto scrollbar-none snap-x">
           {QUICK_PROMPTS.map((p, i) => (
             <button
               key={i}
               onClick={() => handleSend(p)}
-              style={{
-                flexShrink: 0,
-                background: '#F8FAFC',
-                border: '1px solid #E2E8F0',
-                borderRadius: 20,
-                padding: '6px 14px',
-                fontSize: 12,
-                color: '#64748B',
-                cursor: 'pointer',
-                whiteSpace: 'nowrap',
-                fontWeight: 500,
-                transition: 'all 0.15s',
-              }}
-              className="hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700"
+              className="shrink-0 snap-start bg-slate-50 border border-slate-200 rounded-full px-3 py-1.5 md:px-3.5 md:py-1.5 text-[11px] md:text-xs text-slate-500 font-medium cursor-pointer whitespace-nowrap transition-colors hover:bg-blue-50 hover:border-blue-200 hover:text-blue-700"
             >
               {p}
             </button>
@@ -274,30 +259,23 @@ export function AgentWorkspace() {
         </div>
 
         {/* Input */}
-        <div style={{ padding: '0 24px 24px' }}>
-          <div style={{ display: 'flex', gap: 10, background: '#F8FAFC', border: '1.5px solid #E2E8F0', borderRadius: 14, padding: '10px 12px', alignItems: 'flex-end' }}>
+        <div className="px-4 pb-4 md:px-6 md:pb-6 pt-1">
+          <div className="flex gap-2.5 bg-slate-50 border-[1.5px] border-slate-200 rounded-xl md:rounded-[14px] p-2 md:p-2.5 items-end focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
             <textarea
               value={input}
               onChange={e => setInput(e.target.value)}
               onKeyDown={e => { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); handleSend() } }}
               placeholder="Ask the live agent anything..."
-              rows={2}
-              style={{
-                flex: 1, background: 'transparent', border: 'none', outline: 'none',
-                fontSize: 13.5, color: '#0F172A', resize: 'none', fontFamily: 'Inter, sans-serif',
-                lineHeight: 1.5,
-              }}
+              rows={1}
+              className="flex-1 bg-transparent border-none outline-none text-[13px] md:text-[13.5px] text-slate-900 resize-none font-sans leading-relaxed min-h-[24px] max-h-[120px]"
             />
             <button
               onClick={() => handleSend()}
               disabled={!input.trim() || isThinking}
-              style={{
-                width: 34, height: 34, borderRadius: 9,
-                background: input.trim() && !isThinking ? 'linear-gradient(135deg, #2563EB, #7C3AED)' : '#E2E8F0',
-                border: 'none', cursor: input.trim() && !isThinking ? 'pointer' : 'not-allowed',
-                display: 'flex', alignItems: 'center', justifyContent: 'center',
-                color: '#fff', fontSize: 14, flexShrink: 0, transition: 'background 0.2s',
-              }}
+              className={`
+                w-8 h-8 md:w-[34px] md:h-[34px] rounded-lg border-none flex items-center justify-center text-white text-sm shrink-0 transition-colors
+                ${input.trim() && !isThinking ? 'bg-gradient-to-br from-blue-600 to-purple-600 cursor-pointer shadow-md' : 'bg-slate-200 cursor-not-allowed'}
+              `}
             >
               ↑
             </button>
@@ -305,49 +283,66 @@ export function AgentWorkspace() {
         </div>
       </div>
 
+      {/* Backdrop for mobile panel */}
+      {isPanelOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-900/40 z-30 lg:hidden transition-opacity"
+          onClick={() => setIsPanelOpen(false)}
+        />
+      )}
+
       {/* Task execution panel */}
-      <div style={{ width: 340, flexShrink: 0, display: 'flex', flexDirection: 'column', background: '#fff', overflow: 'hidden' }}>
+      <div className={`
+        absolute inset-y-0 right-0 w-[300px] sm:w-[340px] bg-white border-l border-slate-200 flex flex-col shrink-0 z-40 transition-transform duration-300 ease-in-out shadow-2xl lg:shadow-none
+        ${isPanelOpen ? 'translate-x-0' : 'translate-x-full'} lg:relative lg:translate-x-0
+      `}>
         {/* Panel header */}
-        <div style={{ padding: '20px 24px', borderBottom: '1px solid #E2E8F0' }}>
-          <div style={{ fontSize: 13, fontWeight: 700, color: '#0F172A', marginBottom: 2 }}>Task Execution</div>
-          <div style={{ fontSize: 12, color: '#64748B' }}>{currentTaskTitle}</div>
+        <div className="px-5 py-4 md:px-6 md:py-5 border-b border-slate-200 flex justify-between items-center">
+          <div>
+            <div className="text-[13px] font-bold text-slate-900 mb-0.5">Task Execution</div>
+            <div className="text-xs text-slate-500 truncate max-w-[200px]">{currentTaskTitle}</div>
+          </div>
+          <button 
+            onClick={() => setIsPanelOpen(false)}
+            className="lg:hidden w-8 h-8 flex items-center justify-center rounded-lg bg-slate-100 text-slate-600"
+          >
+            ✕
+          </button>
         </div>
 
         {/* Activity log */}
-        <div style={{ padding: '20px 24px', flex: 1, overflow: 'auto' }}>
+        <div className="px-5 py-4 md:px-6 md:py-5 flex-1 overflow-auto bg-slate-50/50">
           {activities.length === 0 ? (
-            <div style={{ textAlign: 'center', paddingTop: 40 }}>
-              <div style={{ fontSize: 36, marginBottom: 12 }}>✦</div>
-              <div style={{ fontSize: 13, color: '#94A3B8', fontWeight: 500 }}>Agent ready</div>
-              <div style={{ fontSize: 12, color: '#CBD5E1', marginTop: 4 }}>Send a message to start a live task</div>
+            <div className="text-center pt-10">
+              <div className="text-4xl mb-3 text-slate-300">✦</div>
+              <div className="text-[13px] text-slate-400 font-medium">Agent ready</div>
+              <div className="text-xs text-slate-300 mt-1">Send a message to start a live task</div>
             </div>
           ) : (
-            <div style={{ display: 'flex', flexDirection: 'column', gap: 4 }}>
-              <div style={{ fontSize: 11, fontWeight: 700, color: '#94A3B8', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 12 }}>
+            <div className="flex flex-col gap-1">
+              <div className="text-[10px] md:text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-3 px-1">
                 Live Activity Log
               </div>
               {activities.map((a, i) => (
-                <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 0', borderBottom: '1px solid #F8FAFC' }}>
-                  <div style={{
-                    width: 20, height: 20, borderRadius: '50%', flexShrink: 0, marginTop: 1,
-                    background: a.status === 'done' ? '#ECFDF5' : a.status === 'active' ? '#EFF6FF' : '#F1F5F9',
-                    border: a.status === 'active' ? '2px solid #2563EB' : 'none',
-                    display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    fontSize: 9, color: a.status === 'done' ? '#10B981' : '#2563EB',
-                    transition: 'all 0.3s',
-                  }}>
+                <div key={i} className="flex gap-3 items-start py-2.5 px-2 hover:bg-white rounded-lg transition-colors group">
+                  <div className={`
+                    w-5 h-5 rounded-full shrink-0 mt-0.5 flex items-center justify-center text-[9px] transition-all
+                    ${a.status === 'done' ? 'bg-emerald-50 text-emerald-500' : 
+                      a.status === 'active' ? 'bg-blue-50 border-2 border-blue-600 text-blue-600 shadow-sm' : 
+                      'bg-slate-100 text-slate-400'}
+                  `}>
                     {a.status === 'done' ? '✓' : a.status === 'active' ? '…' : ''}
                   </div>
-                  <div style={{ flex: 1 }}>
-                    <div style={{
-                      fontSize: 13, fontWeight: a.status === 'active' ? 600 : 400,
-                      color: a.status === 'pending' ? '#CBD5E1' : a.status === 'active' ? '#2563EB' : '#0F172A',
-                      transition: 'color 0.3s',
-                    }}>
+                  <div className="flex-1 min-w-0">
+                    <div className={`
+                      text-xs md:text-[13px] transition-colors truncate
+                      ${a.status === 'active' ? 'font-semibold text-blue-600' : 
+                        a.status === 'pending' ? 'font-normal text-slate-400' : 'font-medium text-slate-900'}
+                    `}>
                       {a.label}
                     </div>
                     {a.detail && a.status !== 'pending' && (
-                      <div style={{ fontSize: 11, color: '#94A3B8', marginTop: 2 }}>{a.detail}</div>
+                      <div className="text-[10px] md:text-[11px] text-slate-500 mt-0.5 truncate">{a.detail}</div>
                     )}
                   </div>
                 </div>
@@ -357,31 +352,23 @@ export function AgentWorkspace() {
         </div>
 
         {/* Recent sessions */}
-        <div style={{ borderTop: '1px solid #E2E8F0', padding: '16px 24px' }}>
-          <div style={{ fontSize: 11, fontWeight: 700, color: '#94A3B8', letterSpacing: '0.07em', textTransform: 'uppercase', marginBottom: 12 }}>
+        <div className="border-t border-slate-200 px-5 py-4 md:px-6 md:py-4 bg-white">
+          <div className="text-[10px] md:text-[11px] font-bold text-slate-400 tracking-wider uppercase mb-3">
             Recent Sessions
           </div>
           {[
             { title: 'Live Session Started', time: 'Just now', icon: '◈' },
           ].map((s, i) => (
-            <div key={i} style={{ display: 'flex', gap: 10, alignItems: 'center', padding: '8px 0', cursor: 'pointer', borderRadius: 8 }}
-              className="hover:bg-slate-50 transition-colors">
-              <span style={{ fontSize: 14, color: '#94A3B8' }}>{s.icon}</span>
-              <div style={{ flex: 1, minWidth: 0 }}>
-                <div style={{ fontSize: 12, fontWeight: 500, color: '#334155', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis' }}>{s.title}</div>
-                <div style={{ fontSize: 11, color: '#94A3B8' }}>{s.time}</div>
+            <div key={i} className="flex gap-2.5 items-center py-2 px-2 rounded-lg cursor-pointer hover:bg-slate-50 transition-colors">
+              <span className="text-sm text-slate-400">{s.icon}</span>
+              <div className="flex-1 min-w-0">
+                <div className="text-xs font-medium text-slate-700 truncate">{s.title}</div>
+                <div className="text-[10px] md:text-[11px] text-slate-400">{s.time}</div>
               </div>
             </div>
           ))}
         </div>
       </div>
-
-      <style>{`
-        @keyframes pulse {
-          0%, 100% { opacity: 0.4; transform: scale(0.85); }
-          50% { opacity: 1; transform: scale(1); }
-        }
-      `}</style>
     </div>
   )
 }

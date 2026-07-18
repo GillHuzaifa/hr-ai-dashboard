@@ -3,6 +3,8 @@ import type { Screen } from '../types'
 interface SidebarProps {
   active: Screen
   onNav: (screen: Screen) => void
+  isOpen?: boolean
+  onClose?: () => void
 }
 
 const navItems: { id: Screen; label: string; icon: string }[] = [
@@ -19,7 +21,7 @@ const bottomItems: { id: Screen; label: string; icon: string }[] = [
   { id: 'settings', label: 'Settings', icon: '⚙' },
 ]
 
-export function Sidebar({ active, onNav }: SidebarProps) {
+export function Sidebar({ active, onNav, isOpen, onClose }: SidebarProps) {
   const userStr = localStorage.getItem('user')
   const user = userStr ? JSON.parse(userStr) : null
   const userName = user?.name || 'Sarah Reynolds'
@@ -27,20 +29,18 @@ export function Sidebar({ active, onNav }: SidebarProps) {
   const company = user?.company || 'Acme Corp'
 
   return (
-    <aside
-      className="flex flex-col"
-      style={{
-        width: 220,
-        minWidth: 220,
-        height: '100vh',
-        background: '#fff',
-        borderRight: '1px solid #E2E8F0',
-        position: 'fixed',
-        left: 0,
-        top: 0,
-        zIndex: 50,
-      }}
-    >
+    <>
+      {/* Mobile Backdrop */}
+      {isOpen && (
+        <div 
+          className="fixed inset-0 bg-slate-900/50 z-40 md:hidden transition-opacity" 
+          onClick={onClose}
+        />
+      )}
+      
+      <aside
+        className={`w-[220px] min-w-[220px] h-screen bg-white border-r border-slate-200 fixed left-0 top-0 z-50 flex flex-col transition-transform duration-300 md:translate-x-0 ${isOpen ? 'translate-x-0 shadow-2xl' : '-translate-x-full'}`}
+      >
       {/* Logo */}
       <div style={{ padding: '20px 20px 12px' }}>
         <div style={{ display: 'flex', alignItems: 'center', gap: 10 }}>
@@ -150,6 +150,7 @@ export function Sidebar({ active, onNav }: SidebarProps) {
         </div>
       </div>
     </aside>
+    </>
   )
 }
 

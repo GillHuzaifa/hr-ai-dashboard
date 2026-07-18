@@ -12,33 +12,18 @@ export function PublicLayout({ children, onLogin, onSignup, onNav }: PublicLayou
   return (
     <div style={{ fontFamily: 'Inter, sans-serif', background: '#fff', color: '#0F172A', minHeight: '100vh' }}>
       {/* Navbar */}
-      <header style={{
-        position: 'sticky',
-        top: 0,
-        zIndex: 100,
-        background: 'rgba(255,255,255,0.9)',
-        backdropFilter: 'blur(12px)',
-        borderBottom: '1px solid #E2E8F0',
-        padding: '0 48px',
-        display: 'flex',
-        alignItems: 'center',
-        height: 64,
-        gap: 32,
-      }}>
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200 px-4 md:px-12 flex items-center h-16 gap-4 md:gap-8">
         <div 
           onClick={() => onNav('landing')}
-          style={{ display: 'flex', alignItems: 'center', gap: 10, cursor: 'pointer' }}
+          className="flex items-center gap-2 cursor-pointer"
         >
-          <div style={{
-            width: 32, height: 32, borderRadius: 8,
-            background: 'linear-gradient(135deg, #2563EB, #7C3AED)',
-            display: 'flex', alignItems: 'center', justifyContent: 'center',
-            color: '#fff', fontSize: 15, fontWeight: 700,
-          }}>T</div>
-          <span style={{ fontSize: 16, fontWeight: 700, color: '#0F172A' }}>TalentPilot</span>
-          <span style={{ fontSize: 10, fontWeight: 700, color: '#7C3AED', background: '#F5F3FF', padding: '2px 6px', borderRadius: 4, letterSpacing: '0.05em' }}>AI</span>
+          <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-[15px] font-bold">
+            T
+          </div>
+          <span className="text-base font-bold text-slate-900 hidden sm:block">TalentPilot</span>
+          <span className="text-[10px] font-bold text-purple-600 bg-purple-50 px-1.5 py-0.5 rounded tracking-wider">AI</span>
         </div>
-        <nav style={{ display: 'flex', alignItems: 'center', gap: 28, marginLeft: 16 }}>
+        <nav className="hidden md:flex items-center gap-7 ml-4">
           {[
             { label: 'Product', id: 'product' as Screen }, 
             { label: 'Agents', id: 'public_agents' as Screen }, 
@@ -48,29 +33,19 @@ export function PublicLayout({ children, onLogin, onSignup, onNav }: PublicLayou
             <button 
               key={item.id} 
               onClick={() => onNav(item.id)}
-              style={{ fontSize: 13, fontWeight: 500, color: '#64748B', background: 'none', border: 'none', cursor: 'pointer', padding: 0 }}
-              className="hover:text-slate-900 transition-colors"
+              className="text-[13px] font-medium text-slate-500 bg-transparent border-none cursor-pointer p-0 hover:text-slate-900 transition-colors"
             >
               {item.label}
             </button>
           ))}
         </nav>
-        <div style={{ marginLeft: 'auto', display: 'flex', gap: 12, alignItems: 'center' }}>
-          <button onClick={onLogin} style={{ fontSize: 13, fontWeight: 500, color: '#64748B', background: 'none', border: 'none', cursor: 'pointer' }}>
+        <div className="ml-auto flex gap-3 items-center">
+          <button onClick={onLogin} className="text-[13px] font-medium text-slate-500 bg-transparent border-none cursor-pointer hidden sm:block hover:text-slate-900">
             Sign in
           </button>
           <button
             onClick={onSignup}
-            style={{
-              background: 'linear-gradient(135deg, #2563EB, #7C3AED)',
-              color: '#fff',
-              border: 'none',
-              borderRadius: 10,
-              padding: '8px 18px',
-              fontSize: 13,
-              fontWeight: 600,
-              cursor: 'pointer',
-            }}
+            className="bg-gradient-to-br from-blue-600 to-purple-600 text-white border-none rounded-[10px] px-3 py-1.5 sm:px-4 sm:py-2 text-[12px] sm:text-[13px] font-semibold cursor-pointer hover:opacity-90 transition-opacity"
           >
             Start Free Trial
           </button>
@@ -80,33 +55,35 @@ export function PublicLayout({ children, onLogin, onSignup, onNav }: PublicLayou
       {children}
 
       {/* Footer */}
-      <footer style={{ background: '#0F172A', color: '#94A3B8', padding: '56px 48px 32px' }}>
-        <div style={{ display: 'flex', gap: 64, marginBottom: 48, flexWrap: 'wrap' }}>
-          <div style={{ flex: '0 0 240px' }}>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 10, marginBottom: 16 }}>
-              <div style={{ width: 28, height: 28, borderRadius: 7, background: 'linear-gradient(135deg, #2563EB, #7C3AED)', display: 'flex', alignItems: 'center', justifyContent: 'center', color: '#fff', fontSize: 13, fontWeight: 700 }}>T</div>
-              <span style={{ fontSize: 15, fontWeight: 700, color: '#fff' }}>TalentPilot AI</span>
+      <footer className="bg-slate-900 text-slate-400 px-6 py-10 md:px-12 md:py-14">
+        <div className="flex flex-col md:flex-row gap-10 md:gap-16 mb-12">
+          <div className="md:w-[240px] shrink-0">
+            <div className="flex items-center gap-2 mb-4">
+              <div className="w-7 h-7 rounded-md bg-gradient-to-br from-blue-600 to-purple-600 flex items-center justify-center text-white text-[13px] font-bold">T</div>
+              <span className="text-[15px] font-bold text-white">TalentPilot AI</span>
             </div>
-            <p style={{ fontSize: 13, lineHeight: 1.7, margin: 0 }}>Autonomous HR agents for modern companies.</p>
+            <p className="text-[13px] leading-relaxed m-0">Autonomous HR agents for modern companies.</p>
           </div>
-          {[
-            { heading: 'Product', items: ['Features', 'Agents', 'Pricing', 'Changelog', 'Roadmap'] },
-            { heading: 'Company', items: ['About', 'Blog', 'Careers', 'Press', 'Legal'] },
-            { heading: 'Support', items: ['Documentation', 'API Ref', 'Status', 'Contact'] },
-          ].map(col => (
-            <div key={col.heading}>
-              <div style={{ fontSize: 12, fontWeight: 700, color: '#fff', letterSpacing: '0.05em', marginBottom: 16, textTransform: 'uppercase' }}>{col.heading}</div>
-              <ul style={{ listStyle: 'none', padding: 0, margin: 0, display: 'flex', flexDirection: 'column', gap: 8 }}>
-                {col.items.map(item => (
-                  <li key={item}><a href="#" style={{ fontSize: 13, color: '#94A3B8', textDecoration: 'none' }}>{item}</a></li>
-                ))}
-              </ul>
-            </div>
-          ))}
+          <div className="grid grid-cols-2 sm:grid-cols-3 gap-8 w-full">
+            {[
+              { heading: 'Product', items: ['Features', 'Agents', 'Pricing', 'Changelog', 'Roadmap'] },
+              { heading: 'Company', items: ['About', 'Blog', 'Careers', 'Press', 'Legal'] },
+              { heading: 'Support', items: ['Documentation', 'API Ref', 'Status', 'Contact'] },
+            ].map(col => (
+              <div key={col.heading}>
+                <div className="text-[12px] font-bold text-white tracking-widest mb-4 uppercase">{col.heading}</div>
+                <ul className="list-none p-0 m-0 flex flex-col gap-2">
+                  {col.items.map(item => (
+                    <li key={item}><a href="#" className="text-[13px] text-slate-400 no-underline hover:text-white transition-colors">{item}</a></li>
+                  ))}
+                </ul>
+              </div>
+            ))}
+          </div>
         </div>
-        <div style={{ borderTop: '1px solid #1E293B', paddingTop: 24, display: 'flex', justifyContent: 'space-between', flexWrap: 'wrap', gap: 12 }}>
-          <span style={{ fontSize: 13 }}>© 2025 TalentPilot AI, Inc. All rights reserved.</span>
-          <span style={{ fontSize: 13 }}>Privacy · Terms · Cookies</span>
+        <div className="border-t border-slate-800 pt-6 flex flex-col sm:flex-row justify-between gap-3">
+          <span className="text-[13px]">© 2026 TalentPilot AI, Inc. All rights reserved.</span>
+          <span className="text-[13px]">Privacy · Terms · Cookies</span>
         </div>
       </footer>
     </div>

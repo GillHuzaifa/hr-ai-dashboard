@@ -64,69 +64,61 @@ export function Dashboard({ onNav }: DashboardProps) {
   const firstName = user?.name ? user.name.split(' ')[0] : 'Sarah'
 
   return (
-    <div style={{ padding: '32px 32px 48px', maxWidth: 1200, margin: '0 auto' }}>
+    <div className="px-4 py-6 md:px-8 md:py-8 max-w-[1200px] mx-auto w-full">
       {/* Header */}
-      <div style={{ marginBottom: 32 }}>
-        <h1 style={{ fontSize: 24, fontWeight: 700, color: '#0F172A', margin: '0 0 4px', letterSpacing: '-0.02em' }}>
+      <div className="mb-6 md:mb-8">
+        <h1 className="text-xl md:text-2xl font-bold text-slate-900 m-0 mb-1 tracking-tight">
           Good morning, {firstName} ☀️
         </h1>
-        <p style={{ fontSize: 14, color: '#64748B', margin: 0 }}>
+        <p className="text-[13px] md:text-sm text-slate-500 m-0">
           Your AI agents completed 34 tasks overnight. Here's your summary.
         </p>
       </div>
 
       {/* KPI Cards */}
-      <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4, 1fr)', gap: 20, marginBottom: 28 }}>
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 md:gap-5 mb-6 md:mb-7">
         {[
           { label: 'Open Positions', value: '24', delta: '+3', up: true, icon: '◈', color: '#2563EB', bg: '#EFF6FF' },
           { label: 'Screened Today', value: '147', delta: '+22%', up: true, icon: '◉', color: '#7C3AED', bg: '#F5F3FF' },
           { label: 'Interviews Scheduled', value: '18', delta: '+4', up: true, icon: '◷', color: '#10B981', bg: '#ECFDF5' },
           { label: 'AI Actions (24h)', value: '34', delta: '+11', up: true, icon: '✦', color: '#F59E0B', bg: '#FFFBEB' },
         ].map((card, i) => (
-          <div key={i} style={{
-            background: '#fff',
-            borderRadius: 16,
-            padding: '20px 22px',
-            border: '1px solid #E2E8F0',
-            display: 'flex',
-            flexDirection: 'column',
-            gap: 12,
-          }}>
-            <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'flex-start' }}>
-              <div style={{ fontSize: 12, fontWeight: 500, color: '#64748B' }}>{card.label}</div>
-              <div style={{ width: 32, height: 32, borderRadius: 9, background: card.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, color: card.color }}>
+          <div key={i} className="bg-white rounded-2xl p-5 border border-slate-200 flex flex-col gap-3">
+            <div className="flex justify-between items-start">
+              <div className="text-xs font-medium text-slate-500">{card.label}</div>
+              <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm" style={{ background: card.bg, color: card.color }}>
                 {card.icon}
               </div>
             </div>
-            <div style={{ fontSize: 32, fontWeight: 800, color: '#0F172A', letterSpacing: '-0.03em', lineHeight: 1 }}>
+            <div className="text-3xl font-extrabold text-slate-900 tracking-tight leading-none">
               {card.value}
             </div>
-            <div style={{ display: 'flex', alignItems: 'center', gap: 4 }}>
-              <span style={{ fontSize: 12, fontWeight: 600, color: '#10B981' }}>↑ {card.delta}</span>
-              <span style={{ fontSize: 12, color: '#94A3B8' }}>vs last week</span>
+            <div className="flex items-center gap-1.5">
+              <span className="text-xs font-semibold text-emerald-500">↑ {card.delta}</span>
+              <span className="text-xs text-slate-400">vs last week</span>
             </div>
           </div>
         ))}
       </div>
 
       {/* Main grid */}
-      <div style={{ display: 'grid', gridTemplateColumns: '2fr 1fr', gap: 24, marginBottom: 24 }}>
+      <div className="grid grid-cols-1 lg:grid-cols-[2fr_1fr] gap-5 md:gap-6 mb-5 md:mb-6">
         {/* Hiring pipeline chart */}
-        <div style={{ background: '#fff', borderRadius: 16, padding: '24px 24px 16px', border: '1px solid #E2E8F0' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 24 }}>
+        <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200">
+          <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-4 mb-6">
             <div>
-              <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A', marginBottom: 2 }}>Hiring Pipeline</div>
-              <div style={{ fontSize: 12, color: '#94A3B8' }}>Applications, screened, and hires · 8 weeks</div>
+              <div className="text-[15px] font-bold text-slate-900 mb-0.5">Hiring Pipeline</div>
+              <div className="text-xs text-slate-400">Applications, screened, and hires · 8 weeks</div>
             </div>
-            <div style={{ display: 'flex', gap: 16, fontSize: 12 }}>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 5, color: '#64748B' }}>
-                <span style={{ width: 10, height: 2, background: '#BFDBFE', display: 'inline-block', borderRadius: 2 }} /> Applications
+            <div className="flex flex-wrap gap-4 text-xs">
+              <span className="flex items-center gap-1.5 text-slate-500">
+                <span className="w-2.5 h-0.5 bg-blue-200 inline-block rounded-sm" /> Applications
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 5, color: '#64748B' }}>
-                <span style={{ width: 10, height: 2, background: '#7C3AED', display: 'inline-block', borderRadius: 2 }} /> Screened
+              <span className="flex items-center gap-1.5 text-slate-500">
+                <span className="w-2.5 h-0.5 bg-purple-600 inline-block rounded-sm" /> Screened
               </span>
-              <span style={{ display: 'flex', alignItems: 'center', gap: 5, color: '#64748B' }}>
-                <span style={{ width: 10, height: 2, background: '#10B981', display: 'inline-block', borderRadius: 2 }} /> Hired
+              <span className="flex items-center gap-1.5 text-slate-500">
+                <span className="w-2.5 h-0.5 bg-emerald-500 inline-block rounded-sm" /> Hired
               </span>
             </div>
           </div>
@@ -157,22 +149,22 @@ export function Dashboard({ onNav }: DashboardProps) {
         </div>
 
         {/* AI Recommendations */}
-        <div style={{ background: '#fff', borderRadius: 16, padding: 24, border: '1px solid #E2E8F0' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-            <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A' }}>AI Actions</div>
-            <button onClick={() => onNav('agents')} style={{ fontSize: 12, color: '#2563EB', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}>
+        <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200">
+          <div className="flex justify-between items-center mb-5">
+            <div className="text-[15px] font-bold text-slate-900">AI Actions</div>
+            <button onClick={() => onNav('agents')} className="text-xs text-blue-600 font-semibold bg-transparent border-none cursor-pointer p-0">
               View all →
             </button>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 12 }}>
+          <div className="flex flex-col gap-3">
             {recommendations.map((r, i) => (
-              <div key={i} style={{ display: 'flex', gap: 12, alignItems: 'flex-start', padding: '10px 0', borderBottom: i < recommendations.length - 1 ? '1px solid #F1F5F9' : 'none' }}>
-                <div style={{ width: 32, height: 32, borderRadius: 9, background: r.bg, display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: 14, color: r.color, flexShrink: 0 }}>
+              <div key={i} className={`flex gap-3 items-start py-2.5 ${i < recommendations.length - 1 ? 'border-b border-slate-100' : ''}`}>
+                <div className="w-8 h-8 rounded-lg flex items-center justify-center text-sm shrink-0" style={{ background: r.bg, color: r.color }}>
                   {r.icon}
                 </div>
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 12, fontWeight: 500, color: '#0F172A', lineHeight: 1.4, marginBottom: 2 }}>{r.title}</div>
-                  <div style={{ fontSize: 11, color: '#94A3B8' }}>{r.time}</div>
+                <div className="flex-1 min-w-0">
+                  <div className="text-xs font-medium text-slate-900 leading-snug mb-0.5">{r.title}</div>
+                  <div className="text-[11px] text-slate-400">{r.time}</div>
                 </div>
               </div>
             ))}
@@ -181,25 +173,25 @@ export function Dashboard({ onNav }: DashboardProps) {
       </div>
 
       {/* Bottom row */}
-      <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 24 }}>
+      <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 md:gap-6">
         {/* Upcoming interviews */}
-        <div style={{ background: '#fff', borderRadius: 16, padding: 24, border: '1px solid #E2E8F0' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-            <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A' }}>Today's Interviews</div>
-            <span style={{ background: '#EFF6FF', color: '#2563EB', fontSize: 12, fontWeight: 600, padding: '4px 10px', borderRadius: 20 }}>
+        <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200">
+          <div className="flex justify-between items-center mb-5">
+            <div className="text-[15px] font-bold text-slate-900">Today's Interviews</div>
+            <span className="bg-blue-50 text-blue-600 text-xs font-semibold px-2.5 py-1 rounded-full">
               {upcomingInterviews.length} scheduled
             </span>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+          <div className="flex flex-col gap-0">
             {upcomingInterviews.map((iv, i) => (
-              <div key={i} style={{ display: 'flex', alignItems: 'center', gap: 14, padding: '12px 0', borderBottom: i < upcomingInterviews.length - 1 ? '1px solid #F1F5F9' : 'none' }}>
-                <div style={{ width: 52, textAlign: 'right', fontSize: 12, fontWeight: 700, color: '#94A3B8', flexShrink: 0 }}>{iv.time}</div>
-                <div style={{ width: 3, alignSelf: 'stretch', borderRadius: 2, background: iv.color, flexShrink: 0 }} />
-                <div style={{ flex: 1, minWidth: 0 }}>
-                  <div style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>{iv.candidate}</div>
-                  <div style={{ fontSize: 12, color: '#64748B' }}>{iv.role} · {iv.interviewer}</div>
+              <div key={i} className={`flex items-center gap-3 py-3 ${i < upcomingInterviews.length - 1 ? 'border-b border-slate-100' : ''}`}>
+                <div className="w-[52px] text-right text-xs font-bold text-slate-400 shrink-0">{iv.time}</div>
+                <div className="w-1 self-stretch rounded-sm shrink-0" style={{ background: iv.color }} />
+                <div className="flex-1 min-w-0">
+                  <div className="text-[13px] font-semibold text-slate-900">{iv.candidate}</div>
+                  <div className="text-xs text-slate-500">{iv.role} · {iv.interviewer}</div>
                 </div>
-                <div style={{ fontSize: 11, fontWeight: 600, padding: '3px 8px', borderRadius: 6, background: '#F8FAFC', color: '#64748B', flexShrink: 0 }}>
+                <div className="text-[11px] font-semibold px-2 py-1 rounded-md bg-slate-50 text-slate-500 shrink-0">
                   {iv.type}
                 </div>
               </div>
@@ -208,30 +200,30 @@ export function Dashboard({ onNav }: DashboardProps) {
         </div>
 
         {/* Open positions */}
-        <div style={{ background: '#fff', borderRadius: 16, padding: 24, border: '1px solid #E2E8F0' }}>
-          <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 20 }}>
-            <div style={{ fontSize: 15, fontWeight: 700, color: '#0F172A' }}>Open Positions</div>
-            <button onClick={() => onNav('jobs')} style={{ fontSize: 12, color: '#2563EB', fontWeight: 600, background: 'none', border: 'none', cursor: 'pointer' }}>
+        <div className="bg-white rounded-2xl p-5 md:p-6 border border-slate-200">
+          <div className="flex justify-between items-center mb-5">
+            <div className="text-[15px] font-bold text-slate-900">Open Positions</div>
+            <button onClick={() => onNav('jobs')} className="text-xs text-blue-600 font-semibold bg-transparent border-none cursor-pointer p-0">
               Manage →
             </button>
           </div>
-          <div style={{ display: 'flex', flexDirection: 'column', gap: 0 }}>
+          <div className="flex flex-col gap-0">
             {[
               { title: 'Sr. Frontend Engineer', dept: 'Engineering', count: 47, target: 120, color: '#2563EB', days: 12 },
               { title: 'Product Designer', dept: 'Design', count: 23, target: 60, color: '#7C3AED', days: 7 },
               { title: 'Head of Marketing', dept: 'Marketing', count: 89, target: 200, color: '#10B981', days: 21 },
               { title: 'Backend Engineer (Go)', dept: 'Engineering', count: 31, target: 90, color: '#F59E0B', days: 5 },
             ].map((pos, i) => (
-              <div key={i} style={{ padding: '12px 0', borderBottom: i < 3 ? '1px solid #F1F5F9' : 'none' }}>
-                <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: 8 }}>
+              <div key={i} className={`py-3 ${i < 3 ? 'border-b border-slate-100' : ''}`}>
+                <div className="flex justify-between items-center mb-2">
                   <div>
-                    <div style={{ fontSize: 13, fontWeight: 600, color: '#0F172A' }}>{pos.title}</div>
-                    <div style={{ fontSize: 11, color: '#94A3B8' }}>{pos.dept} · {pos.days}d open</div>
+                    <div className="text-[13px] font-semibold text-slate-900">{pos.title}</div>
+                    <div className="text-[11px] text-slate-400">{pos.dept} · {pos.days}d open</div>
                   </div>
-                  <span style={{ fontSize: 12, fontWeight: 600, color: pos.color }}>{pos.count} applicants</span>
+                  <span className="text-xs font-semibold" style={{ color: pos.color }}>{pos.count} applicants</span>
                 </div>
-                <div style={{ height: 4, background: '#F1F5F9', borderRadius: 4, overflow: 'hidden' }}>
-                  <div style={{ height: '100%', width: `${(pos.count / pos.target) * 100}%`, background: pos.color, borderRadius: 4, transition: 'width 0.5s ease' }} />
+                <div className="h-1 bg-slate-100 rounded-full overflow-hidden w-full">
+                  <div className="h-full rounded-full transition-all duration-500" style={{ width: `${(pos.count / pos.target) * 100}%`, background: pos.color }} />
                 </div>
               </div>
             ))}
