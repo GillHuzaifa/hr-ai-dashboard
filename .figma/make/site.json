@@ -1,0 +1,10 @@
+{
+  "description": "Streamline hiring with an AI-driven HR platform that screens resumes, schedules interviews, and provides workforce analytics for efficient talent management.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}
